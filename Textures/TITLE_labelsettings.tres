@@ -1,0 +1,10 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://dkx7s8wtfrsq3"]
+
+[ext_resource type="FontFile" uid="uid://ds6t7lybpeq6w" path="res://Textures/Fonts/title fonts/MedadPronz-Regular.ttf" id="1_sp5yx"]
+
+[resource]
+font = ExtResource("1_sp5yx")
+font_size = 32
+font_color = Color(0.429, 0.56, 1, 1)
+outline_size = 13
+outline_color = Color(1, 0.327, 0.235, 1)

@@ -1,0 +1,406 @@
+[gd_scene load_steps=24 format=3 uid="uid://cn10bwei5ldib"]
+
+[ext_resource type="Script" uid="uid://c3xdy873ywon5" path="res://Scripts/title_screen.gd" id="1_p3fck"]
+[ext_resource type="LabelSettings" uid="uid://dkx7s8wtfrsq3" path="res://Textures/TITLE_labelsettings.tres" id="2_p3fck"]
+[ext_resource type="Texture2D" uid="uid://dhtvvhhtc63he" path="res://Textures/mainboard_notitle.jpg" id="3_twnyg"]
+[ext_resource type="FontFile" uid="uid://b42f0qfgpdryq" path="res://Textures/Fonts/title fonts/monaco-kufi.ttf" id="4_twnyg"]
+[ext_resource type="Texture2D" uid="uid://doyv3gdweer7a" path="res://Textures/toggle.png" id="5_12m1t"]
+[ext_resource type="Texture2D" uid="uid://bov0j2qxwgo1v" path="res://Textures/toggleoff.png" id="6_6vd4x"]
+[ext_resource type="Texture2D" uid="uid://b30bkrly14j7" path="res://Textures/cylinder.png" id="7_6vd4x"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_twnyg"]
+bg_color = Color(0.3005266, 0.32406703, 0.4772281, 1)
+border_width_top = 7
+border_width_right = 3
+border_color = Color(0.32686445, 0.35405102, 0.5152086, 1)
+corner_radius_top_left = 20
+corner_radius_bottom_right = 20
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_12m1t"]
+bg_color = Color(0.39757472, 0.4254992, 0.5999793, 1)
+border_width_top = 7
+border_width_right = 3
+border_color = Color(0.4651596, 0.4964801, 0.67541045, 1)
+corner_radius_top_left = 20
+corner_radius_bottom_right = 20
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_55kwv"]
+bg_color = Color(0.29301292, 0.28171635, 0.50745064, 1)
+border_width_top = 7
+border_width_right = 3
+border_color = Color(0.2953731, 0.32102203, 0.4724787, 1)
+corner_radius_top_left = 20
+corner_radius_bottom_right = 20
+anti_aliasing = false
+
+[sub_resource type="Animation" id="Animation_4gxqj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CenterContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-539, -323)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ColorRect:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ColorRect/Button:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("options:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("options/ColorRect:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-53, 41)]
+}
+
+[sub_resource type="Animation" id="Animation_12m1t"]
+resource_name = "and dont forget about us!"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("options:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_55kwv"]
+resource_name = "button_apper"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect/Button:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_0061g"]
+resource_name = "coptions"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("options/ColorRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-53, 85), Vector2(-53, 41)]
+}
+
+[sub_resource type="Animation" id="Animation_twnyg"]
+resource_name = "fall"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.5393804]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-539, -323), Vector2(-1458, 334)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CenterContainer:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -260)]
+}
+
+[sub_resource type="Animation" id="Animation_p3fck"]
+resource_name = "new_animation"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CenterContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -360), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_n82rj"]
+resource_name = "ooptions"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("options/ColorRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-53, 41), Vector2(-53, 85)]
+}
+
+[sub_resource type="Animation" id="Animation_6vd4x"]
+resource_name = "title_rise"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CenterContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -260)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4gxqj"]
+_data = {
+&"RESET": SubResource("Animation_4gxqj"),
+&"and dont forget about us!": SubResource("Animation_12m1t"),
+&"button_apper": SubResource("Animation_55kwv"),
+&"coptions": SubResource("Animation_0061g"),
+&"fall": SubResource("Animation_twnyg"),
+&"new_animation": SubResource("Animation_p3fck"),
+&"ooptions": SubResource("Animation_n82rj"),
+&"title_rise": SubResource("Animation_6vd4x")
+}
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6vd4x"]
+
+[sub_resource type="Animation" id="Animation_sqelc"]
+resource_name = "coptions"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-53, 85), Vector2(-53, 41)]
+}
+
+[sub_resource type="Animation" id="Animation_8mikk"]
+resource_name = "ooptions"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-53, 41), Vector2(-53, 85)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sqelc"]
+_data = {
+&"coptions": SubResource("Animation_sqelc"),
+&"ooptions": SubResource("Animation_8mikk")
+}
+
+[node name="Title_screen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_p3fck")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+z_index = 1
+layout_mode = 0
+offset_left = -539.0
+offset_top = -323.0
+offset_right = 1260.0
+offset_bottom = 332.0
+color = Color(0.16470589, 0.18039216, 0.2784314, 1)
+
+[node name="Button" type="Button" parent="ColorRect"]
+z_index = 100
+layout_mode = 0
+offset_left = 489.0
+offset_top = 362.0
+offset_right = 590.0
+offset_bottom = 402.0
+theme_override_fonts/font = ExtResource("4_twnyg")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_twnyg")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_twnyg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_12m1t")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_55kwv")
+theme_override_styles/focus = SubResource("StyleBoxFlat_12m1t")
+disabled = true
+text = "دخول القـاموس"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.356, 0.324)
+texture = ExtResource("3_twnyg")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_4gxqj")
+}
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+z_index = 100
+layout_mode = 0
+offset_right = 39.0
+offset_bottom = 36.0
+use_top_left = true
+
+[node name="Label" type="Label" parent="CenterContainer"]
+layout_mode = 2
+text = "القاموس الدوري"
+label_settings = ExtResource("2_p3fck")
+
+[node name="options" type="Button" parent="."]
+modulate = Color(1, 1, 1, 0)
+z_index = 100
+layout_mode = 0
+offset_left = 343.0
+offset_top = -303.0
+offset_right = 481.0
+offset_bottom = -264.0
+theme_override_fonts/font = ExtResource("4_twnyg")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_twnyg")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_twnyg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_12m1t")
+theme_override_styles/focus = SubResource("StyleBoxFlat_12m1t")
+text = "اعدادات"
+
+[node name="TextureRect" type="Sprite2D" parent="options"]
+position = Vector2(43.999992, 61)
+scale = Vector2(0.16277026, 0.0884978)
+texture = ExtResource("7_6vd4x")
+
+[node name="CheckButton" type="CheckButton" parent="options"]
+layout_mode = 0
+offset_left = -27.000002
+offset_top = 49.0
+offset_right = 1575.0
+offset_bottom = 311.0
+scale = Vector2(0.09, 0.09)
+theme_override_font_sizes/font_size = 146
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6vd4x")
+theme_override_icons/checked = ExtResource("5_12m1t")
+theme_override_icons/unchecked = ExtResource("6_6vd4x")
+text = "English/عــــربـــي"
+
+[node name="ColorRect" type="ColorRect" parent="options"]
+layout_mode = 0
+offset_left = -53.0
+offset_top = 41.0
+offset_right = 133.0
+offset_bottom = 84.00006
+color = Color(0.16470589, 0.18039216, 0.2784314, 1)
+
+[node name="options_ani" type="AnimationPlayer" parent="options"]
+libraries = {
+&"": SubResource("AnimationLibrary_sqelc")
+}
+
+[connection signal="pressed" from="ColorRect/Button" to="." method="_on_button_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="pressed" from="options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="options/CheckButton" to="." method="_on_check_button_pressed"]

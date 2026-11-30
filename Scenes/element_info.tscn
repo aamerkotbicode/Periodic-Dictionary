@@ -1,0 +1,442 @@
+[gd_scene load_steps=23 format=3 uid="uid://db7cj2c0px3ln"]
+
+[ext_resource type="Script" uid="uid://dje3uamqkami4" path="res://Scripts/element_info.gd" id="1_04ur6"]
+[ext_resource type="Texture2D" uid="uid://duhneqttcmtuc" path="res://Textures/tileset_slices/tileset_001.png" id="2_1cweg"]
+[ext_resource type="Texture2D" uid="uid://b7j8yr7m150jj" path="res://Textures/card_explination.png" id="3_myeds"]
+[ext_resource type="FontFile" uid="uid://dfkkj2wvrqej0" path="res://Textures/Fonts/muraba-arabic-demo/MurabaArabicDEMO-Regular.otf" id="3_yqfs7"]
+[ext_resource type="StyleBox" uid="uid://cwj2ex3ocqmmr" path="res://Textures/panel_bg.tres" id="4_uvp0j"]
+[ext_resource type="FontFile" uid="uid://de51pltitj4h0" path="res://Textures/Fonts/Baloo_Bhaijaan_2/static/BalooBhaijaan2-ExtraBold.ttf" id="5_rkh8d"]
+[ext_resource type="StyleBox" uid="uid://hs8gvx0n1bb5" path="res://Textures/back_button.tres" id="6_rkh8d"]
+[ext_resource type="FontFile" uid="uid://b42f0qfgpdryq" path="res://Textures/Fonts/title fonts/monaco-kufi.ttf" id="8_s0rap"]
+[ext_resource type="Texture2D" uid="uid://b30bkrly14j7" path="res://Textures/cylinder.png" id="9_rii1y"]
+[ext_resource type="Texture2D" uid="uid://doyv3gdweer7a" path="res://Textures/toggle.png" id="10_oky7n"]
+[ext_resource type="Texture2D" uid="uid://bov0j2qxwgo1v" path="res://Textures/toggleoff.png" id="11_3d35g"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_co454"]
+bg_color = Color(0.1833874, 0.19963893, 0.3076658, 1)
+skew = Vector2(2, 0)
+border_color = Color(0.5642898, 0.59453326, 0.7600371, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uvp0j"]
+bg_color = Color(0.357015, 0.38344228, 0.55190957, 1)
+skew = Vector2(2, 0)
+border_width_left = 5
+border_width_top = 2
+border_width_right = 5
+border_width_bottom = 2
+border_color = Color(0.5642898, 0.59453326, 0.7600371, 1)
+
+[sub_resource type="InputEventKey" id="InputEventKey_uvp0j"]
+device = -1
+keycode = 4194308
+echo = true
+
+[sub_resource type="Shortcut" id="Shortcut_co454"]
+events = [SubResource("InputEventKey_uvp0j")]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fsjq2"]
+bg_color = Color(0.3005266, 0.32406703, 0.4772281, 1)
+border_width_top = 7
+border_width_right = 3
+border_color = Color(0.32686445, 0.35405102, 0.5152086, 1)
+corner_radius_top_left = 20
+corner_radius_bottom_right = 20
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ijffc"]
+bg_color = Color(0.39757472, 0.4254992, 0.5999793, 1)
+border_width_top = 7
+border_width_right = 3
+border_color = Color(0.4651596, 0.4964801, 0.67541045, 1)
+corner_radius_top_left = 20
+corner_radius_bottom_right = 20
+anti_aliasing = false
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6vxng"]
+
+[sub_resource type="Animation" id="Animation_8mikk"]
+resource_name = "ooptions"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-53, 41), Vector2(131, 41)]
+}
+
+[sub_resource type="Animation" id="Animation_sqelc"]
+resource_name = "coptions"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(131, 41), Vector2(-53, 41)]
+}
+
+[sub_resource type="Animation" id="Animation_usajj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(131, 41)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sqelc"]
+_data = {
+&"RESET": SubResource("Animation_usajj"),
+&"coptions": SubResource("Animation_sqelc"),
+&"ooptions": SubResource("Animation_8mikk")
+}
+
+[node name="element_info" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_04ur6")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 184.0
+offset_top = 122.0
+offset_right = 367.0
+offset_bottom = 305.0
+texture = ExtResource("2_1cweg")
+metadata/_edit_group_ = true
+
+[node name="explaination" type="TextureRect" parent="TextureRect"]
+texture_filter = 1
+layout_mode = 0
+offset_left = -111.0
+offset_top = -26.0
+offset_right = 291.0
+offset_bottom = 264.0
+scale = Vector2(0.64, 0.64)
+texture = ExtResource("3_myeds")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 560.0
+offset_top = 98.0
+offset_right = 981.0
+offset_bottom = 620.0
+theme_override_styles/panel = ExtResource("4_uvp0j")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_right = -25
+
+[node name="name" type="RichTextLabel" parent="PanelContainer/VBoxContainer/MarginContainer"]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("3_yqfs7")
+theme_override_font_sizes/normal_font_size = 27
+bbcode_enabled = true
+text = "الاسم:"
+fit_content = true
+horizontal_alignment = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_right = -20
+
+[node name="Vnum" type="RichTextLabel" parent="PanelContainer/VBoxContainer/MarginContainer2"]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_rkh8d")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "العدد الذري:"
+fit_content = true
+horizontal_alignment = 2
+
+[node name="MarginContainer3" type="MarginContainer" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_right = -15
+
+[node name="mass" type="RichTextLabel" parent="PanelContainer/VBoxContainer/MarginContainer3"]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_rkh8d")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "العدد الكتلي:"
+fit_content = true
+horizontal_alignment = 2
+
+[node name="MarginContainer4" type="MarginContainer" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_right = -10
+
+[node name="catagory" type="RichTextLabel" parent="PanelContainer/VBoxContainer/MarginContainer4"]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_rkh8d")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "التصنيف:
+"
+fit_content = true
+horizontal_alignment = 2
+
+[node name="MarginContainer5" type="MarginContainer" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_right = -3
+
+[node name="state(static)" type="RichTextLabel" parent="PanelContainer/VBoxContainer/MarginContainer5"]
+modulate = Color(1, 0.7137255, 1, 1)
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_rkh8d")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "حالة المادة عند درجات الحرارة المختلفة:-
+"
+fit_content = true
+horizontal_alignment = 2
+
+[node name="MarginContainer6" type="MarginContainer" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_right = 35
+
+[node name="solid" type="RichTextLabel" parent="PanelContainer/VBoxContainer/MarginContainer6"]
+modulate = Color(0.94509804, 1, 0.7294118, 1)
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_rkh8d")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "- صلب عند:
+"
+fit_content = true
+horizontal_alignment = 2
+
+[node name="MarginContainer7" type="MarginContainer" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_right = 35
+
+[node name="liquid" type="RichTextLabel" parent="PanelContainer/VBoxContainer/MarginContainer7"]
+modulate = Color(0.6523781, 0.8308186, 1, 1)
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_rkh8d")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "- سائل عند:
+"
+fit_content = true
+horizontal_alignment = 2
+
+[node name="MarginContainer8" type="MarginContainer" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_right = 35
+
+[node name="gas" type="RichTextLabel" parent="PanelContainer/VBoxContainer/MarginContainer8"]
+modulate = Color(0.8627451, 1, 1, 1)
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_rkh8d")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "- غــاز عـنـد:
+"
+fit_content = true
+horizontal_alignment = 2
+
+[node name="MarginContainer9" type="MarginContainer" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_right = 26
+
+[node name="group" type="RichTextLabel" parent="PanelContainer/VBoxContainer/MarginContainer9"]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_rkh8d")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "المجموعة رقم:
+"
+fit_content = true
+horizontal_alignment = 2
+
+[node name="MarginContainer10" type="MarginContainer" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_right = 32
+
+[node name="period" type="RichTextLabel" parent="PanelContainer/VBoxContainer/MarginContainer10"]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_rkh8d")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "الدورة رقم:
+"
+fit_content = true
+horizontal_alignment = 2
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 93.0
+offset_top = 33.0
+offset_right = 239.0
+offset_bottom = 70.0
+theme_override_fonts/font = ExtResource("3_yqfs7")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = ExtResource("6_rkh8d")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_co454")
+theme_override_styles/hover = SubResource("StyleBoxFlat_uvp0j")
+theme_override_styles/focus = ExtResource("6_rkh8d")
+shortcut = SubResource("Shortcut_co454")
+text = "العودة الى الطاولة --->"
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -1501.0
+offset_top = -445.0
+offset_right = -359.0
+offset_bottom = 975.0
+color = Color(0.16470589, 0.18039216, 0.2784314, 1)
+
+[node name="PanelContainer2" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 356.0
+offset_right = 435.0
+offset_bottom = 481.0
+theme_override_styles/panel = ExtResource("4_uvp0j")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer2"]
+layout_mode = 2
+
+[node name="natural(static)" type="RichTextLabel" parent="PanelContainer2/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("3_yqfs7")
+theme_override_font_sizes/normal_font_size = 27
+bbcode_enabled = true
+text = "وجوده في الطبيعة:-"
+fit_content = true
+horizontal_alignment = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer2/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_right = 10
+
+[node name="naturalcont" type="RichTextLabel" parent="PanelContainer2/VBoxContainer/MarginContainer"]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_rkh8d")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "وجوده في الطبيعة. لوريس ايبسم لوريس ابسم"
+fit_content = true
+horizontal_alignment = 2
+
+[node name="PanelContainer3" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 495.0
+offset_right = 416.0
+offset_bottom = 620.0
+theme_override_styles/panel = ExtResource("4_uvp0j")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer3"]
+layout_mode = 2
+
+[node name="desc(static)" type="RichTextLabel" parent="PanelContainer3/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("3_yqfs7")
+theme_override_font_sizes/normal_font_size = 27
+bbcode_enabled = true
+text = "وصفه:-"
+fit_content = true
+horizontal_alignment = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer3/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_right = 10
+
+[node name="desccont" type="RichTextLabel" parent="PanelContainer3/VBoxContainer/MarginContainer"]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_rkh8d")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "الوصف, لوريس ايبسم لوريس ايبسم لوريس"
+fit_content = true
+horizontal_alignment = 2
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 20.0
+offset_right = 242.0
+offset_bottom = 43.0
+theme_override_font_sizes/font_size = 9
+text = "(Backspace)"
+
+[node name="options" type="Button" parent="."]
+z_index = 100
+layout_mode = 0
+offset_left = 839.0
+offset_top = 8.0
+offset_right = 977.0
+offset_bottom = 47.0
+theme_override_fonts/font = ExtResource("8_s0rap")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_fsjq2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_fsjq2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ijffc")
+theme_override_styles/focus = SubResource("StyleBoxFlat_ijffc")
+text = "اعدادات"
+
+[node name="TextureRect" type="Sprite2D" parent="options"]
+position = Vector2(43.999992, 61)
+scale = Vector2(0.16277026, 0.0884978)
+texture = ExtResource("9_rii1y")
+
+[node name="CheckButton" type="CheckButton" parent="options"]
+layout_mode = 0
+offset_left = -27.000002
+offset_top = 49.0
+offset_right = 1575.0
+offset_bottom = 311.0
+scale = Vector2(0.09, 0.09)
+theme_override_font_sizes/font_size = 146
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6vxng")
+theme_override_icons/checked = ExtResource("10_oky7n")
+theme_override_icons/unchecked = ExtResource("11_3d35g")
+text = "English/عــــربـــي"
+
+[node name="ColorRect" type="ColorRect" parent="options"]
+layout_mode = 0
+offset_left = 131.0
+offset_top = 41.0
+offset_right = 316.99994
+offset_bottom = 84.00006
+color = Color(0.16470589, 0.18039216, 0.2784314, 1)
+
+[node name="options_ani" type="AnimationPlayer" parent="options"]
+libraries = {
+&"": SubResource("AnimationLibrary_sqelc")
+}
+
+[node name="line_test" type="ColorRect" parent="."]
+visible = false
+modulate = Color(1, 0, 1, 0.40392157)
+layout_mode = 0
+offset_left = -91.0
+offset_top = 620.0
+offset_right = 1038.0
+offset_bottom = 932.0
+color = Color(0.69135684, 0.6913568, 0.69135684, 1)
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="options/CheckButton" to="." method="_on_check_button_pressed"]

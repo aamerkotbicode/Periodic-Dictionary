@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cbwc45tgjt1ii"]
+
+[node name="trying mechs" type="Node2D"]
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_left = 63.0
+offset_top = 83.0
+offset_right = 103.0
+offset_bottom = 123.0

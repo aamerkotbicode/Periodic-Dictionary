@@ -1,0 +1,30 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Periodic Dictionary"
+run/main_scene="uid://cn10bwei5ldib"
+config/features=PackedStringArray("4.5", "Forward Plus")
+config/icon="res://icon.svg"
+
+[autoload]
+
+Elementdb="*res://Scripts/elementdb.gd"
+ElementInfoDb="*res://Scripts/element_info_db.gd"
+
+[display]
+
+window/size/viewport_width=1067
+window/stretch/mode="canvas_items"
+
+[rendering]
+
+environment/defaults/default_clear_color=Color(0.16470589, 0.18039216, 0.2784314, 1)
